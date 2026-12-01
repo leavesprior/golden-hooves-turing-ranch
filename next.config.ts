@@ -16,6 +16,14 @@ const xrCsp = siteCsp
   .replace("connect-src 'self'", "connect-src 'self' data:");
 
 const nextConfig: NextConfig = {
+  // Short, remote-friendly address for the ranch TV: /tv sends the TV browser to the
+  // house-only welcome page on the ranch Pi (LAN address, reachable only on the ranch
+  // network). Temporary (307) on purpose so the target can change later.
+  async redirects() {
+    return [
+      { source: '/tv', destination: 'http://192.168.70.70:8780/tv.html', permanent: false },
+    ];
+  },
   // Out of Time (XR): a static IWSDK build copied into public/xr (see xr/README.md).
   async rewrites() {
     return [{ source: '/xr', destination: '/xr/index.html' }];
